@@ -39,12 +39,12 @@ try {
   assert.equal(bootstrapNativeAgy({home, bootstrapPath: seed}), 'preserved')
   assert.equal(fs.readFileSync(fixtureNative, 'utf8'), upgraded)
   function settings(enabled, effort = 'medium') {
-    fs.writeFileSync(path.join(runtime, 'agy-settings.json'), JSON.stringify({schemaVersion: 1, effort, proxy: {enabled, address: 'http://proxy.invalid', port: 3128, login: 'fixture-user', password: 'fixture-password'}}), {mode: 0o600})
+    fs.writeFileSync(path.join(runtime, 'agy-settings.json'), JSON.stringify({schemaVersion: 2, model: 'fixture-model-v9-' + effort, effort, proxy: {enabled, address: 'http://proxy.invalid', port: 3128, login: 'fixture-user', password: 'fixture-password'}}), {mode: 0o600})
   }
   function check({enabled, snapshot = false}) {
     settings(enabled)
     const expectedProxy = snapshot ? 'http://snapshot.invalid:8080/' : enabled ? 'http://fixture-user:fixture-password@proxy.invalid:3128/' : undefined
-    const args = snapshot ? ['--model', 'gemini-3.8-flash-high', '--effort', 'high', '-p='] : ['-p=']
+    const args = snapshot ? ['--model', 'fixture-active-model-v10-max', '--effort', 'max', '-p='] : ['-p=']
     fs.writeFileSync(verifier, `import assert from 'node:assert/strict'
 import fs from 'node:fs'
 const args=process.argv.slice(2),expected=${JSON.stringify(expectedProxy)},snapshot=${snapshot}
@@ -52,8 +52,8 @@ for(const key of ['HTTP_PROXY','HTTPS_PROXY','ALL_PROXY','http_proxy','https_pro
 assert.equal(process.env.AGY_CLI_DISABLE_AUTO_UPDATE,undefined)
 assert.equal(process.env.DND_AGY_RUNTIME_SNAPSHOT,undefined)
 assert.equal(process.env.PG_PASSWORD,undefined)
-assert.equal(args[args.indexOf('--model')+1],snapshot?'gemini-3.8-flash-high':'gemini-3.8-flash-medium')
-assert.equal(args[args.indexOf('--effort')+1],snapshot?'high':'medium')
+assert.equal(args[args.indexOf('--model')+1],snapshot?'fixture-active-model-v10-max':'fixture-model-v9-medium')
+assert.equal(args[args.indexOf('--effort')+1],snapshot?'max':'medium')
 assert.ok(args.includes('--dangerously-skip-permissions'))
 const stat=fs.readFileSync('/proc/self/stat','utf8').slice(fs.readFileSync('/proc/self/stat','utf8').lastIndexOf(')')+1).trim().split(/\\s+/)
 console.log(JSON.stringify({ok:true,pid:process.pid,pgrp:Number(stat[2])}))

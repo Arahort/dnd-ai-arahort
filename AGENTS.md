@@ -5,7 +5,7 @@ The public distribution contains compiled application files, installer, Compose,
 Author: Arahort, arahort.pro, alex@arahort.pro. Do not add generator/assistant attribution.
 Preserve the current visual design and assets. New UI uses semantic elements; do not introduce h2/h3/h4/h5.
 Match existing TypeScript style: no semicolons, no extra blank separator lines.
-Gemini ONLY: 3.8 Flash High by default; configurable low/medium/high. No Claude/Codex provider, no PTY.
+AGY is the only implemented provider. Discover current model IDs, families and effort variants from the server CLI; do not hardcode a current model generation or name. OpenRouter is research only until explicitly requested for implementation. No separate Claude/Codex provider, no PTY.
 AGY runs with --dangerously-skip-permissions and persistent toolPermission=always-proceed. The owner explicitly requires unrestricted tools: no permissions.deny or permissions.ask rules, non-workspace access enabled, terminal sandbox disabled, and file/artifact review auto-approved. Do not reintroduce tool restrictions.
 Edge TTS only. No Silero, Ollama, vectors or pgvector. Memory uses PostgreSQL Russian full-text search.
 Use real HttpOnly session authentication for HTTP and Socket.IO; never trust client-supplied userId for identity.
